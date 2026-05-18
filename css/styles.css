@@ -1,37 +1,199 @@
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  margin: 20px;
+:root {
+  color-scheme: light;
+  --charcoal: #23201d;
+  --cream: #fff7e8;
+  --paper: #fffdf7;
+  --tomato: #d9482f;
+  --bacon: #cf3f2a;
+  --bacon-fat: #ffd8b1;
+  --leaf: #3f8f48;
+  --stem: #8aba55;
+  --gold: #f2b94b;
+  --shadow: 0 24px 70px rgba(54, 31, 18, 0.18);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--charcoal);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  background:
+    linear-gradient(135deg, rgba(217, 72, 47, 0.14), transparent 42%),
+    linear-gradient(315deg, rgba(63, 143, 72, 0.14), transparent 38%),
+    var(--cream);
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 40px 0;
+}
+
+.hero {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  gap: 44px;
+  align-items: center;
+}
+
+.kicker {
+  margin: 0 0 12px;
+  color: var(--tomato);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
 }
 
 h1 {
-  color: red;
-  font-size: 200px;
+  max-width: 9ch;
+  margin: 0 0 24px;
+  color: var(--tomato);
+  font-size: clamp(4rem, 12vw, 8.75rem);
+  line-height: 0.9;
 }
 
-
-img:hover {
-  background-color: gold;
+.chant {
+  width: fit-content;
+  max-width: 100%;
+  margin: 10px 0;
+  padding: 10px 14px;
+  border-left: 5px solid var(--gold);
+  background: rgba(255, 253, 247, 0.74);
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 700;
 }
 
+.plate {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 14px solid var(--paper);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--paper) 0 56%, #eadfcb 57% 59%, var(--paper) 60%);
+  box-shadow: var(--shadow);
+}
+
+.food {
+  position: absolute;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.food:hover {
+  filter: saturate(1.15);
+  transform: translateY(-8px) rotate(var(--tilt));
+}
 
 .bacon {
-  background-color: green;
+  --tilt: -10deg;
+  left: 22%;
+  top: 18%;
+  width: 38%;
+  height: 58%;
+  transform: rotate(-10deg);
+}
+
+.bacon span {
+  position: absolute;
+  width: 28%;
+  height: 100%;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, transparent 0 22%, rgba(255, 255, 255, 0.35) 23% 30%, transparent 31%),
+    repeating-linear-gradient(180deg, var(--bacon), var(--bacon) 24px, var(--bacon-fat) 25px, var(--bacon-fat) 38px);
+  box-shadow: inset 0 0 0 2px rgba(91, 25, 15, 0.12);
+}
+
+.bacon span:nth-child(1) {
+  left: 0;
+  transform: rotate(-7deg);
+}
+
+.bacon span:nth-child(2) {
+  left: 34%;
+  transform: rotate(5deg);
+}
+
+.bacon span:nth-child(3) {
+  right: 0;
+  transform: rotate(-3deg);
 }
 
 .broccoli {
-  background-color: red;
+  --tilt: 10deg;
+  right: 18%;
+  bottom: 18%;
+  width: 34%;
+  height: 36%;
+  transform: rotate(10deg);
 }
 
-.circular {
-  border-radius: 100%;
+.broccoli span {
+  position: absolute;
+  display: block;
 }
 
-#heading {
-  color: blue;
+.broccoli span:nth-child(1) {
+  left: 38%;
+  bottom: 0;
+  width: 24%;
+  height: 62%;
+  border-radius: 999px;
+  background: var(--stem);
+}
+
+.broccoli span:nth-child(2),
+.broccoli span:nth-child(3) {
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: var(--leaf);
+  box-shadow:
+    30px -10px 0 #2f7d3a,
+    58px 8px 0 #4a9d52;
+}
+
+.broccoli span:nth-child(2) {
+  left: 0;
+  top: 0;
+}
+
+.broccoli span:nth-child(3) {
+  left: 12%;
+  top: 12%;
+  transform: scale(0.8);
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 24px, 560px);
+    place-items: start center;
+    padding: 28px 0 36px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  h1 {
+    max-width: 8ch;
+    font-size: clamp(3.5rem, 21vw, 6rem);
+  }
+
+  .plate {
+    width: min(100%, 380px);
+    justify-self: center;
+  }
 }

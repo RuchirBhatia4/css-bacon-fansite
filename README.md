@@ -1,7 +1,15 @@
-# CSS - Bacon Fansite
+# CSS Bacon Fansite
 
-A fun mini website made to practice HTML/CSS.
+A tiny, responsive HTML/CSS fansite.
+
+## Live Site
+
+https://ruchirbhatia4.github.io/css-bacon-fansite/
 
 ## Run
-Open `index.html` in a browser.
 
+Open `index.html` in a browser, or serve the folder locally:
+
+```sh
+python3 -m http.server 8000
+```
